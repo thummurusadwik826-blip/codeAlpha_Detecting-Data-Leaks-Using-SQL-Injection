@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}SecureShield — Admin Panel{% endblock %}
+{% block content %}
+<h1>Admin Panel</h1>
+<p style="color:var(--muted);font-size:.85rem">
+  Access gated by <code>admin_only</code> scoped capability code (TTL 15 min) + double-layer check.
+</p>
+
+<div class="card">
+  <h2>All Users</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th><th>Username</th><th>Email (decrypted)</th><th>Role</th><th>Created</th><th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+    {% for u in users %}
+      <tr>
+        <td>{{ u.id }}</td>
+        <td>{{ u.username }}</td>
+        <td>{{ u.email }}</td>
+        <td>
+          {% if u.role == 'admin' %}
+            <span class="tag tag-admin">admin</span>
+          {% else %}
+            <span class="tag tag-user">user</span>
+          {% endif %}
+        </td>
+        <td style="color:var(--muted)">{{ u.created_at }}</td>
+        <td>
+          {% if u.id != session.user_id %}
+          <form method="POST"
+                action="{{ url_for('admin_delete_user', uid=u.id) }}"
+                onsubmit="return confirm('Delete user {{ u.username }}? This is irreversible.')">
+            <button class="btn btn-danger" style="padding:.3rem .7rem;font-size:.8rem">Delete</button>
+          </form>
+          {% else %}
+            <span style="color:var(--muted);font-size:.8rem">(you)</span>
+          {% endif %}
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<a class="btn btn-muted" href="{{ url_for('dashboard') }}">← Dashboard</a>
+{% endblock %}

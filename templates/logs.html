@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}SecureShield — Audit Log{% endblock %}
+{% block content %}
+<h1>Audit Log</h1>
+<p style="color:var(--muted);font-size:.85rem">Last 100 entries from <code>instance/security_log.txt</code></p>
+
+<div class="card" style="padding:.75rem">
+  <pre id="log-output" style="max-height:600px;overflow-y:auto;font-size:.78rem">{% if lines %}{% for line in lines|reverse %}{{ line }}{% endfor %}{% else %}(no entries yet){% endif %}</pre>
+</div>
+
+<a class="btn btn-muted" href="{{ url_for('logs') }}">↻ Refresh</a>
+{% endblock %}

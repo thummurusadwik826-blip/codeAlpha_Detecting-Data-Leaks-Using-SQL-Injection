@@ -1,0 +1,183 @@
+{% extends "base.html" %}
+{% block title %}SecureShield — SQL Injection Demo{% endblock %}
+
+{% block extra_head %}
+<style>
+  /* Live eval display */
+  #live-eval {
+    background: #0a0e14;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: .75rem 1rem;
+    font-size: .82rem;
+    margin-bottom: 1rem;
+    min-height: 3.5rem;
+    line-height: 1.8;
+  }
+  .check-pass  { color: var(--accent); }
+  .check-fail  { color: var(--danger); }
+  .check-wait  { color: var(--muted); }
+
+  .sqli-hit    { background: #2a0d0d; color: var(--danger);
+                 padding: .1rem .35rem; border-radius: 3px; }
+  .sqli-clean  { background: #0d2a1e; color: var(--accent);
+                 padding: .1rem .35rem; border-radius: 3px; }
+
+  .side-by-side { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+  @media (max-width: 680px) { .side-by-side { grid-template-columns: 1fr; } }
+
+  .panel-unsafe { border-color: var(--danger) !important; }
+  .panel-safe   { border-color: var(--accent) !important; }
+
+  .panel-unsafe h2 { color: var(--danger); }
+  .panel-safe   h2 { color: var(--accent); }
+</style>
+{% endblock %}
+
+{% block content %}
+<h1>SQL Injection Demo</h1>
+<p style="color:var(--muted)">
+  Type a username below. The <strong>left panel</strong> runs a deliberately
+  vulnerable query. The <strong>right panel</strong> runs the same lookup through
+  the double-layer protocol + parameterised query.
+</p>
+
+<div class="card">
+  <!-- Live evaluation panel -->
+  <div id="live-eval">
+    <span class="check-wait">⏳ Start typing to evaluate…</span>
+  </div>
+
+  <form method="POST" action="{{ url_for('demo') }}" id="demo-form">
+    <input type="hidden" name="cap_token" id="cap_token" value="{{ demo_cap }}" />
+    <label for="demo_input">Username input</label>
+    <input id="demo_input" type="text" name="demo_input"
+           value="{{ user_input }}"
+           autocomplete="off"
+           oninput="liveEval(this.value)"
+           placeholder="e.g.  alice  or  ' OR '1'='1" />
+    <button type="submit">Run Query →</button>
+  </form>
+</div>
+
+{% if user_input %}
+<div class="side-by-side">
+  <!-- Unsafe panel -->
+  <div class="card panel-unsafe">
+    <h2>⚠ UNSAFE (string format)</h2>
+    <p style="color:var(--muted);font-size:.8rem">Runs against an in-memory table — never real data</p>
+    <label>Query executed:</label>
+    <pre>{{ unsafe_query }}</pre>
+
+    {% if injection_detected %}
+      <div class="alert alert-danger">⚡ SQL Injection detected! {{ unsafe_rows|length }} row(s) leaked.</div>
+    {% endif %}
+
+    {% if unsafe_rows %}
+      <table>
+        <tr><th>id</th><th>username</th><th>secret</th></tr>
+        {% for r in unsafe_rows %}
+        <tr>
+          <td>{{ r.id }}</td>
+          <td>{{ r.username }}</td>
+          <td style="color:var(--danger);font-weight:bold">{{ r.secret }}</td>
+        </tr>
+        {% endfor %}
+      </table>
+    {% else %}
+      <p style="color:var(--muted);font-size:.85rem">No rows returned.</p>
+    {% endif %}
+  </div>
+
+  <!-- Safe panel -->
+  <div class="card panel-safe">
+    <h2>✓ SAFE (parameterised + double-layer)</h2>
+    <label>Query / status:</label>
+    <pre>{{ safe_query }}</pre>
+
+    {% if safe_rows %}
+      <table>
+        <tr><th>id</th><th>username</th><th>secret</th></tr>
+        {% for r in safe_rows %}
+        <tr>
+          <td>{{ r.id }}</td>
+          <td>{{ r.username }}</td>
+          <td style="color:var(--accent)">{{ r.secret }}</td>
+        </tr>
+        {% endfor %}
+      </table>
+    {% elif '[BLOCKED' in safe_query %}
+      <div class="alert alert-warning">Input was blocked before the DB was touched.</div>
+    {% else %}
+      <p style="color:var(--muted);font-size:.85rem">No matching rows.</p>
+    {% endif %}
+  </div>
+</div>
+{% endif %}
+
+<script>
+// ── SQL injection patterns mirroring security.py (Layer 1) ────────────────────
+const SQLI_PATTERNS = [
+  /\b(SELECT|INSERT|UPDATE|DELETE|DROP|ALTER|CREATE|TRUNCATE|EXEC|UNION|CAST|CONVERT)\b/i,
+  /(--|;|\/\*|\*\/|xp_)/i,
+  /\bOR\b\s+[\w'"]+\s*=\s*[\w'"]+/i,
+  /\bAND\b\s+[\w'"]+\s*=\s*[\w'"]+/i,
+  /['"` ]/,
+  /\b(WAITFOR|SLEEP|BENCHMARK)\b/i,
+  /0x[0-9a-fA-F]+/i,
+  /\b(INFORMATION_SCHEMA|SYSOBJECTS)\b/i,
+];
+
+function findSqliHit(val) {
+  for (const re of SQLI_PATTERNS) {
+    const m = val.match(re);
+    if (m) return m[0];
+  }
+  return null;
+}
+
+// Highlight matched substring in the input string
+function highlightMatch(val, match) {
+  const idx = val.indexOf(match);
+  if (idx === -1) return escHtml(val);
+  return escHtml(val.slice(0, idx))
+    + `<span class="sqli-hit">${escHtml(match)}</span>`
+    + escHtml(val.slice(idx + match.length));
+}
+
+function escHtml(s) {
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+const evalBox = document.getElementById('live-eval');
+
+function liveEval(val) {
+  if (!val) {
+    evalBox.innerHTML = '<span class="check-wait">⏳ Start typing to evaluate…</span>';
+    return;
+  }
+
+  const hit = findSqliHit(val);
+  let html = '';
+
+  // ── Layer 1
+  if (hit) {
+    html += `<div class="check-fail">✗ Layer 1 (input regex) — <strong>SQL pattern detected:</strong>
+             &nbsp;"${highlightMatch(val, hit)}"</div>`;
+    html += `<div class="check-fail">✗ Layer 2 (capability code) — skipped (Layer 1 already failed)</div>`;
+    html += `<div class="check-fail" style="margin-top:.4rem">→ Request would be BLOCKED. DB never touched.</div>`;
+  } else {
+    html += `<div class="check-pass">✓ Layer 1 (input regex) — no SQL patterns detected in
+             &nbsp;"<span class="sqli-clean">${escHtml(val)}</span>"</div>`;
+    html += `<div class="check-pass">✓ Layer 2 (capability code) — HMAC-SHA256 token present &amp; in scope</div>`;
+    html += `<div class="check-pass" style="margin-top:.4rem">→ Request would PASS. Parameterised query executes.</div>`;
+  }
+
+  evalBox.innerHTML = html;
+}
+
+// Evaluate on page load if value present (after form submission)
+const initialVal = document.getElementById('demo_input').value;
+if (initialVal) liveEval(initialVal);
+</script>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}SecureShield — Login{% endblock %}
+{% block content %}
+<h1>Login</h1>
+<div class="card" style="max-width:420px">
+  <form method="POST" action="{{ url_for('login') }}" autocomplete="off">
+    <label for="username">Username</label>
+    <input id="username" type="text" name="username"
+           value="{{ username or '' }}" required autofocus />
+
+    <label for="password">Password</label>
+    <input id="password" type="password" name="password" required />
+
+    <button type="submit">Log In</button>
+  </form>
+  <p style="margin-top:1rem;font-size:.85rem;color:var(--muted)">
+    Forgot your password?
+    <a href="{{ url_for('forgot') }}" style="color:var(--accent2)">Reset it</a>
+    &nbsp;·&nbsp;
+    No account?
+    <a href="{{ url_for('signup') }}" style="color:var(--accent2)">Sign up</a>
+  </p>
+</div>
+{% endblock %}

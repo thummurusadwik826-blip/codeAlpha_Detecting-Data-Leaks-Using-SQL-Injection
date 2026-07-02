@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}SecureShield — Reset Password{% endblock %}
+
+{% block extra_head %}
+<style>
+  #strength-bar-wrap {
+    height: 6px; background: var(--border); border-radius: 3px;
+    margin: -.5rem 0 .75rem; overflow: hidden;
+  }
+  #strength-bar { height: 100%; width: 0%; border-radius: 3px; transition: width .25s, background .25s; }
+  #strength-label { font-size: .8rem; color: var(--muted); margin-bottom: 1rem; min-height: 1.2em; }
+  #strength-issues { font-size: .78rem; color: var(--warn); margin-bottom: .5rem; }
+</style>
+{% endblock %}
+
+{% block content %}
+<h1>Reset Password</h1>
+<div class="card" style="max-width:480px">
+  <p style="font-size:.8rem;color:var(--accent2)">
+    Protected by double-layer protocol + <code>password_reset</code>-scoped capability code.
+  </p>
+  <form method="POST" action="{{ url_for('reset_password', token=token) }}" autocomplete="off">
+    <input type="hidden" name="cap_token" value="{{ cap }}" />
+
+    <label for="password">New Password</label>
+    <input id="password" type="password" name="password" required
+           oninput="checkStrength(this.value)" />
+
+    <div id="strength-bar-wrap"><div id="strength-bar"></div></div>
+    <div id="strength-label">Start typing to check strength…</div>
+    <div id="strength-issues"></div>
+
+    {% if strength %}
+    <div class="alert alert-warning">
+      Server check: {{ strength.label }} —
+      {% for issue in strength.issues %}{{ issue }}{% if not loop.last %} · {% endif %}{% endfor %}
+    </div>
+    {% endif %}
+
+    <button type="submit">Set New Password</button>
+  </form>
+</div>
+
+<script>
+const bar = document.getElementById('strength-bar');
+const lbl = document.getElementById('strength-label');
+const iss = document.getElementById('strength-issues');
+const colours = ['#ff4444','#ff4444','#ffaa00','#00bfff','#00ff88'];
+let t;
+function checkStrength(pw) {
+  clearTimeout(t);
+  t = setTimeout(() => {
+    if (!pw) { bar.style.width='0%'; lbl.textContent='Start typing…'; iss.textContent=''; return; }
+    fetch('/api/password-strength',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:pw})})
+    .then(r=>r.json()).then(d=>{
+      bar.style.width=(d.score/4*100)+'%';
+      bar.style.background=colours[d.score];
+      lbl.textContent='Strength: '+d.label; lbl.style.color=colours[d.score];
+      iss.textContent=d.issues.length?'⚠ '+d.issues.join(' · '):'✓ All criteria met';
+      iss.style.color=d.issues.length?'var(--warn)':'var(--accent)';
+    });
+  },200);
+}
+</script>
+{% endblock %}

@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block title %}SecureShield — Sign Up{% endblock %}
+
+{% block extra_head %}
+<style>
+  /* Password strength meter */
+  #strength-bar-wrap {
+    height: 6px;
+    background: var(--border);
+    border-radius: 3px;
+    margin: -.5rem 0 .75rem;
+    overflow: hidden;
+  }
+  #strength-bar {
+    height: 100%;
+    width: 0%;
+    border-radius: 3px;
+    transition: width .25s, background .25s;
+  }
+  #strength-label { font-size: .8rem; color: var(--muted); margin-bottom: 1rem; min-height: 1.2em; }
+  #strength-issues { font-size: .78rem; color: var(--warn); margin-bottom: .5rem; }
+</style>
+{% endblock %}
+
+{% block content %}
+<h1>Create Account</h1>
+<div class="card" style="max-width:480px">
+  <form method="POST" action="{{ url_for('signup') }}" autocomplete="off">
+    <label for="username">Username</label>
+    <input id="username" type="text" name="username"
+           value="{{ username or '' }}" required autofocus />
+
+    <label for="email">Email</label>
+    <input id="email" type="email" name="email"
+           value="{{ email or '' }}" required />
+
+    <label for="password">Password</label>
+    <input id="password" type="password" name="password" required
+           oninput="checkStrength(this.value)" />
+
+    <!-- Strength meter (client-side) -->
+    <div id="strength-bar-wrap"><div id="strength-bar"></div></div>
+    <div id="strength-label">Start typing to check strength…</div>
+    <div id="strength-issues"></div>
+
+    {% if strength %}
+      {# Server-side strength result (shown after form submission) #}
+      <div class="alert alert-warning">
+        Server check: {{ strength.label }} —
+        {% for issue in strength.issues %}{{ issue }}{% if not loop.last %} · {% endif %}{% endfor %}
+      </div>
+    {% endif %}
+
+    <button type="submit">Register</button>
+  </form>
+  <p style="margin-top:1rem;font-size:.85rem;color:var(--muted)">
+    Already have an account? <a href="{{ url_for('login') }}" style="color:var(--accent2)">Log in</a>
+  </p>
+</div>
+
+<script>
+// Real-time AJAX strength check
+const bar    = document.getElementById('strength-bar');
+const label  = document.getElementById('strength-label');
+const issues = document.getElementById('strength-issues');
+
+const colours = ['#ff4444','#ff4444','#ffaa00','#00bfff','#00ff88'];
+
+let debounce;
+function checkStrength(pw) {
+  clearTimeout(debounce);
+  debounce = setTimeout(() => {
+    if (!pw) {
+      bar.style.width = '0%';
+      label.textContent = 'Start typing to check strength…';
+      issues.textContent = '';
+      return;
+    }
+    fetch('/api/password-strength', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({password: pw})
+    })
+    .then(r => r.json())
+    .then(data => {
+      const pct = (data.score / 4) * 100;
+      bar.style.width  = pct + '%';
+      bar.style.background = colours[data.score];
+      label.textContent  = 'Strength: ' + data.label;
+      label.style.color  = colours[data.score];
+      issues.textContent = data.issues.length
+        ? '⚠ ' + data.issues.join(' · ')
+        : '✓ All criteria met';
+      issues.style.color = data.issues.length ? 'var(--warn)' : 'var(--accent)';
+    });
+  }, 200);  // 200 ms debounce
+}
+</script>
+{% endblock %}

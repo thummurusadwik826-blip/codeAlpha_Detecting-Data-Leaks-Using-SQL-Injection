@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}SecureShield — Home{% endblock %}
+{% block content %}
+<h1>SecureShield</h1>
+<p style="color:var(--muted)">SQL Injection Defence Demo — COMP Security Assignment</p>
+
+<div class="card">
+  <h2>What this demonstrates</h2>
+  <p>This app shows <strong>three complementary defences</strong> against SQL injection:</p>
+  <ol style="padding-left:1.25rem;line-height:2">
+    <li><strong>Parameterised queries</strong> — every real DB query uses <code>?</code> placeholders</li>
+    <li><strong>Double-layer protocol</strong> — regex input scan + HMAC capability-code verification before any sensitive query runs</li>
+    <li><strong>AES-256-CBC encryption</strong> — sensitive fields (email) are encrypted at rest</li>
+  </ol>
+</div>
+
+<div class="card">
+  <h2>Extra hardening (added in this build)</h2>
+  <ul style="padding-left:1.25rem;line-height:2">
+    <li>Rate-limiting: 5 failed logins → 5-minute lockout, logged to audit trail</li>
+    <li>Password strength meter (client + server) on signup and password reset</li>
+    <li>Admin role with scoped <code>admin_only</code> capability codes</li>
+    <li>Forgot-password flow protected by the same double-layer protocol</li>
+    <li>Real-time character-by-character double-layer evaluation on /demo</li>
+  </ul>
+</div>
+
+<div style="display:flex;gap:1rem;flex-wrap:wrap">
+  <a class="btn" href="{{ url_for('signup') }}">Create account</a>
+  <a class="btn btn-muted" href="{{ url_for('demo') }}">Try the demo</a>
+</div>
+{% endblock %}

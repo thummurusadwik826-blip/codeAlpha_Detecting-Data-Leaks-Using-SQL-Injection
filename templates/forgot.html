@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}SecureShield — Forgot Password{% endblock %}
+{% block content %}
+<h1>Forgot Password</h1>
+
+<div class="card" style="max-width:480px">
+  <p style="color:var(--muted);font-size:.85rem">
+    Enter your username. A reset link will be generated (shown below for demo purposes —
+    in production this would be emailed).
+  </p>
+  <p style="font-size:.8rem;color:var(--accent2)">
+    Protected by double-layer protocol: SQL injection check + <code>password_reset</code>-scoped capability code.
+  </p>
+
+  <form method="POST" action="{{ url_for('forgot') }}" autocomplete="off">
+    <input type="hidden" name="cap_token" value="{{ cap }}" />
+    <label for="username">Username</label>
+    <input id="username" type="text" name="username" required autofocus />
+    <button type="submit">Request Reset Link</button>
+  </form>
+
+  {% if reset_url %}
+  <div class="alert alert-info" style="margin-top:1rem;word-break:break-all">
+    <strong>Demo reset URL:</strong><br/>
+    <a href="{{ reset_url }}" style="color:var(--accent)">{{ reset_url }}</a>
+  </div>
+  {% endif %}
+</div>
+
+<p style="font-size:.85rem;color:var(--muted)">
+  <a href="{{ url_for('login') }}" style="color:var(--accent2)">← Back to login</a>
+</p>
+{% endblock %}

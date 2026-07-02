@@ -1,0 +1,84 @@
+[2026-06-20 06:53:24 UTC] [WARNING] DOUBLE_LAYER BLOCKED [Layer 1] user='unknown' ip=unknown input='' OR 1=1--' matched='''
+[2026-06-20 06:53:24 UTC] [WARNING] DOUBLE_LAYER BLOCKED [Layer 2] user='unknown' ip=unknown scope='view_dashboard' reason='verification error: Invalid base64-encoded string: number of data characters (13) cannot be 1 more than a multiple of 4'
+[2026-06-20 06:53:24 UTC] [WARNING] DOUBLE_LAYER BLOCKED [Layer 2] user='unknown' ip=unknown scope='view_dashboard' reason='scope mismatch (got 'admin_only', expected 'view_dashboard')'
+[2026-06-20 06:53:24 UTC] [INFO] DOUBLE_LAYER PASSED user='unknown' ip=unknown scope='view_dashboard'
+[2026-06-20 06:53:24 UTC] [WARNING] FAILED_LOGIN attempt 1/5 user='user' ip=127.0.0.1
+[2026-06-20 06:53:24 UTC] [WARNING] FAILED_LOGIN attempt 2/5 user='user' ip=127.0.0.1
+[2026-06-20 06:53:24 UTC] [WARNING] FAILED_LOGIN attempt 3/5 user='user' ip=127.0.0.1
+[2026-06-20 06:53:24 UTC] [WARNING] FAILED_LOGIN attempt 4/5 user='user' ip=127.0.0.1
+[2026-06-20 06:53:24 UTC] [WARNING] FAILED_LOGIN attempt 1/5 user='user' ip=127.0.0.1
+[2026-06-20 06:53:24 UTC] [WARNING] FAILED_LOGIN attempt 2/5 user='user' ip=127.0.0.1
+[2026-06-20 06:53:24 UTC] [WARNING] FAILED_LOGIN attempt 3/5 user='user' ip=127.0.0.1
+[2026-06-20 06:53:24 UTC] [WARNING] FAILED_LOGIN attempt 4/5 user='user' ip=127.0.0.1
+[2026-06-20 06:53:24 UTC] [WARNING] RATE_LIMIT LOCKOUT triggered for user='user' ip=127.0.0.1 after 5 failed attempts — locked 300s
+[2026-06-20 06:53:24 UTC] [WARNING] FAILED_LOGIN attempt 1/5 user='user' ip=127.0.0.1
+[2026-06-20 06:53:24 UTC] [WARNING] FAILED_LOGIN attempt 2/5 user='user' ip=127.0.0.1
+[2026-06-20 06:53:24 UTC] [WARNING] FAILED_LOGIN attempt 3/5 user='user' ip=127.0.0.1
+[2026-06-20 06:53:24 UTC] [WARNING] FAILED_LOGIN attempt 4/5 user='user' ip=127.0.0.1
+[2026-06-20 06:53:24 UTC] [WARNING] RATE_LIMIT LOCKOUT triggered for user='user' ip=127.0.0.1 after 5 failed attempts — locked 300s
+[2026-06-20 06:53:24 UTC] [INFO] SUCCESSFUL_LOGIN user='user' ip=127.0.0.1
+[2026-06-20 06:53:24 UTC] [WARNING] FAILED_LOGIN attempt 1/5 user='user' ip=127.0.0.1
+[2026-06-20 06:53:24 UTC] [INFO] USER_CREATED username='testuser' role='user'
+[2026-06-20 06:53:24 UTC] [INFO] SIGNUP username='testuser' ip=127.0.0.1
+[2026-06-20 06:53:25 UTC] [INFO] SUCCESSFUL_LOGIN user='testuser' ip=127.0.0.1
+[2026-06-20 06:53:25 UTC] [INFO] DOUBLE_LAYER PASSED user='testuser' ip=127.0.0.1 scope='view_dashboard'
+[2026-06-20 06:53:25 UTC] [INFO] USER_CREATED username='ratelimituser' role='user'
+[2026-06-20 06:53:25 UTC] [INFO] SIGNUP username='ratelimituser' ip=127.0.0.1
+[2026-06-20 06:53:25 UTC] [WARNING] FAILED_LOGIN attempt 1/5 user='ratelimituser' ip=127.0.0.1
+[2026-06-20 06:53:25 UTC] [WARNING] DOUBLE_LAYER BLOCKED [Layer 1] user='demo_user' ip=127.0.0.1 input='' OR '1'='1' matched='''
+[2026-06-20 06:56:08 UTC] [WARNING] DOUBLE_LAYER BLOCKED [Layer 1] user='unknown' ip=unknown input='' OR 1=1--' matched='''
+[2026-06-20 06:56:08 UTC] [WARNING] DOUBLE_LAYER BLOCKED [Layer 2] user='unknown' ip=unknown scope='view_dashboard' reason='verification error: Invalid base64-encoded string: number of data characters (13) cannot be 1 more than a multiple of 4'
+[2026-06-20 06:56:08 UTC] [WARNING] DOUBLE_LAYER BLOCKED [Layer 2] user='unknown' ip=unknown scope='view_dashboard' reason='scope mismatch (got 'admin_only', expected 'view_dashboard')'
+[2026-06-20 06:56:08 UTC] [INFO] DOUBLE_LAYER PASSED user='unknown' ip=unknown scope='view_dashboard'
+[2026-06-20 06:56:08 UTC] [WARNING] FAILED_LOGIN attempt 1/5 user='user' ip=127.0.0.1
+[2026-06-20 06:56:08 UTC] [WARNING] FAILED_LOGIN attempt 2/5 user='user' ip=127.0.0.1
+[2026-06-20 06:56:08 UTC] [WARNING] FAILED_LOGIN attempt 3/5 user='user' ip=127.0.0.1
+[2026-06-20 06:56:08 UTC] [WARNING] FAILED_LOGIN attempt 4/5 user='user' ip=127.0.0.1
+[2026-06-20 06:56:08 UTC] [WARNING] FAILED_LOGIN attempt 1/5 user='user' ip=127.0.0.1
+[2026-06-20 06:56:08 UTC] [WARNING] FAILED_LOGIN attempt 2/5 user='user' ip=127.0.0.1
+[2026-06-20 06:56:08 UTC] [WARNING] FAILED_LOGIN attempt 3/5 user='user' ip=127.0.0.1
+[2026-06-20 06:56:08 UTC] [WARNING] FAILED_LOGIN attempt 4/5 user='user' ip=127.0.0.1
+[2026-06-20 06:56:08 UTC] [WARNING] RATE_LIMIT LOCKOUT triggered for user='user' ip=127.0.0.1 after 5 failed attempts — locked 300s
+[2026-06-20 06:56:08 UTC] [WARNING] FAILED_LOGIN attempt 1/5 user='user' ip=127.0.0.1
+[2026-06-20 06:56:08 UTC] [WARNING] FAILED_LOGIN attempt 2/5 user='user' ip=127.0.0.1
+[2026-06-20 06:56:08 UTC] [WARNING] FAILED_LOGIN attempt 3/5 user='user' ip=127.0.0.1
+[2026-06-20 06:56:08 UTC] [WARNING] FAILED_LOGIN attempt 4/5 user='user' ip=127.0.0.1
+[2026-06-20 06:56:08 UTC] [WARNING] RATE_LIMIT LOCKOUT triggered for user='user' ip=127.0.0.1 after 5 failed attempts — locked 300s
+[2026-06-20 06:56:08 UTC] [INFO] SUCCESSFUL_LOGIN user='user' ip=127.0.0.1
+[2026-06-20 06:56:08 UTC] [WARNING] FAILED_LOGIN attempt 1/5 user='user' ip=127.0.0.1
+[2026-06-20 06:56:08 UTC] [INFO] USER_CREATED username='testuser' role='user'
+[2026-06-20 06:56:08 UTC] [INFO] SIGNUP username='testuser' ip=127.0.0.1
+[2026-06-20 06:56:08 UTC] [INFO] SUCCESSFUL_LOGIN user='testuser' ip=127.0.0.1
+[2026-06-20 06:56:08 UTC] [INFO] DOUBLE_LAYER PASSED user='testuser' ip=127.0.0.1 scope='view_dashboard'
+[2026-06-20 06:56:08 UTC] [INFO] USER_CREATED username='ratelimituser' role='user'
+[2026-06-20 06:56:08 UTC] [INFO] SIGNUP username='ratelimituser' ip=127.0.0.1
+[2026-06-20 06:56:08 UTC] [WARNING] FAILED_LOGIN attempt 1/5 user='ratelimituser' ip=127.0.0.1
+[2026-06-20 06:56:08 UTC] [WARNING] DOUBLE_LAYER BLOCKED [Layer 1] user='demo_user' ip=127.0.0.1 input='' OR '1'='1' matched='''
+[2026-06-20 06:58:06 UTC] [WARNING] DOUBLE_LAYER BLOCKED [Layer 1] user='unknown' ip=unknown input='' OR 1=1--' matched='''
+[2026-06-20 06:58:06 UTC] [WARNING] DOUBLE_LAYER BLOCKED [Layer 2] user='unknown' ip=unknown scope='view_dashboard' reason='verification error: Invalid base64-encoded string: number of data characters (13) cannot be 1 more than a multiple of 4'
+[2026-06-20 06:58:06 UTC] [WARNING] DOUBLE_LAYER BLOCKED [Layer 2] user='unknown' ip=unknown scope='view_dashboard' reason='scope mismatch (got 'admin_only', expected 'view_dashboard')'
+[2026-06-20 06:58:06 UTC] [INFO] DOUBLE_LAYER PASSED user='unknown' ip=unknown scope='view_dashboard'
+[2026-06-20 06:58:06 UTC] [WARNING] FAILED_LOGIN attempt 1/5 user='user' ip=127.0.0.1
+[2026-06-20 06:58:06 UTC] [WARNING] FAILED_LOGIN attempt 2/5 user='user' ip=127.0.0.1
+[2026-06-20 06:58:06 UTC] [WARNING] FAILED_LOGIN attempt 3/5 user='user' ip=127.0.0.1
+[2026-06-20 06:58:06 UTC] [WARNING] FAILED_LOGIN attempt 4/5 user='user' ip=127.0.0.1
+[2026-06-20 06:58:06 UTC] [WARNING] FAILED_LOGIN attempt 1/5 user='user' ip=127.0.0.1
+[2026-06-20 06:58:06 UTC] [WARNING] FAILED_LOGIN attempt 2/5 user='user' ip=127.0.0.1
+[2026-06-20 06:58:06 UTC] [WARNING] FAILED_LOGIN attempt 3/5 user='user' ip=127.0.0.1
+[2026-06-20 06:58:06 UTC] [WARNING] FAILED_LOGIN attempt 4/5 user='user' ip=127.0.0.1
+[2026-06-20 06:58:06 UTC] [WARNING] RATE_LIMIT LOCKOUT triggered for user='user' ip=127.0.0.1 after 5 failed attempts — locked 300s
+[2026-06-20 06:58:06 UTC] [WARNING] FAILED_LOGIN attempt 1/5 user='user' ip=127.0.0.1
+[2026-06-20 06:58:06 UTC] [WARNING] FAILED_LOGIN attempt 2/5 user='user' ip=127.0.0.1
+[2026-06-20 06:58:06 UTC] [WARNING] FAILED_LOGIN attempt 3/5 user='user' ip=127.0.0.1
+[2026-06-20 06:58:06 UTC] [WARNING] FAILED_LOGIN attempt 4/5 user='user' ip=127.0.0.1
+[2026-06-20 06:58:06 UTC] [WARNING] RATE_LIMIT LOCKOUT triggered for user='user' ip=127.0.0.1 after 5 failed attempts — locked 300s
+[2026-06-20 06:58:06 UTC] [INFO] SUCCESSFUL_LOGIN user='user' ip=127.0.0.1
+[2026-06-20 06:58:06 UTC] [WARNING] FAILED_LOGIN attempt 1/5 user='user' ip=127.0.0.1
+[2026-06-20 06:58:06 UTC] [INFO] USER_CREATED username='testuser' role='user'
+[2026-06-20 06:58:06 UTC] [INFO] SIGNUP username='testuser' ip=127.0.0.1
+[2026-06-20 06:58:06 UTC] [INFO] SUCCESSFUL_LOGIN user='testuser' ip=127.0.0.1
+[2026-06-20 06:58:06 UTC] [INFO] DOUBLE_LAYER PASSED user='testuser' ip=127.0.0.1 scope='view_dashboard'
+[2026-06-20 06:58:06 UTC] [INFO] USER_CREATED username='ratelimituser' role='user'
+[2026-06-20 06:58:06 UTC] [INFO] SIGNUP username='ratelimituser' ip=127.0.0.1
+[2026-06-20 06:58:06 UTC] [WARNING] FAILED_LOGIN attempt 1/5 user='ratelimituser' ip=127.0.0.1
+[2026-06-20 06:58:06 UTC] [WARNING] DOUBLE_LAYER BLOCKED [Layer 1] user='demo_user' ip=127.0.0.1 input='' OR '1'='1' matched='''

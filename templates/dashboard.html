@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}SecureShield — Dashboard{% endblock %}
+{% block content %}
+<h1>Dashboard</h1>
+
+<div class="card">
+  <h2>Session info</h2>
+  <table>
+    <tr><th>Username</th><td>{{ username }}</td></tr>
+    <tr><th>Email</th>   <td>{{ email }}</td></tr>
+    <tr><th>Role</th>
+        <td>
+          {% if role == 'admin' %}
+            <span class="tag tag-admin">admin</span>
+          {% else %}
+            <span class="tag tag-user">user</span>
+          {% endif %}
+        </td>
+    </tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>Security mechanisms active</h2>
+  <ul style="padding-left:1.25rem;line-height:2;font-size:.9rem">
+    <li>✓ Parameterised SQL queries (no string-formatted queries on real data)</li>
+    <li>✓ AES-256-CBC email encryption at rest</li>
+    <li>✓ Double-layer protocol verified to reach this page</li>
+    <li>✓ Rate-limiting on login (5 attempts → 5-minute lockout)</li>
+    {% if role == 'admin' %}
+    <li>✓ <code>admin_only</code> capability code issued for this session</li>
+    {% endif %}
+  </ul>
+</div>
+
+<div style="display:flex;gap:1rem;flex-wrap:wrap">
+  <a class="btn btn-muted" href="{{ url_for('demo') }}">SQL injection demo</a>
+  <a class="btn btn-muted" href="{{ url_for('logs') }}">Audit log</a>
+  {% if role == 'admin' %}
+  <a class="btn" href="{{ url_for('admin') }}">Admin panel</a>
+  {% endif %}
+  <a class="btn btn-muted" href="{{ url_for('logout') }}">Logout</a>
+</div>
+{% endblock %}

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}SecureShield{% endblock %}</title>
+  <style>
+    /* ── Dark security-console theme ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:      #0d1117;
+      --surface: #161b22;
+      --border:  #30363d;
+      --accent:  #00ff88;
+      --accent2: #00bfff;
+      --danger:  #ff4444;
+      --warn:    #ffaa00;
+      --text:    #c9d1d9;
+      --muted:   #8b949e;
+      --font:    'Courier New', Courier, monospace;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    nav {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: .75rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+    nav .brand { color: var(--accent); font-size: 1.1rem; font-weight: bold; text-decoration: none; }
+    nav a { color: var(--muted); text-decoration: none; font-size: .9rem; }
+    nav a:hover { color: var(--accent2); }
+    nav .spacer { flex: 1; }
+
+    main {
+      flex: 1;
+      max-width: 900px;
+      width: 100%;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+    }
+
+    h1, h2, h3 { color: var(--accent); margin-bottom: .75rem; }
+    h1 { font-size: 1.6rem; }
+    h2 { font-size: 1.25rem; }
+
+    p  { line-height: 1.6; margin-bottom: .75rem; color: var(--text); }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    label { display: block; margin-bottom: .3rem; font-size: .85rem; color: var(--muted); }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"] {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      color: var(--text);
+      font-family: var(--font);
+      font-size: .95rem;
+      padding: .5rem .75rem;
+      margin-bottom: 1rem;
+      outline: none;
+      transition: border-color .2s;
+    }
+    input:focus { border-color: var(--accent2); }
+
+    button, .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--bg);
+      border: none;
+      border-radius: 4px;
+      padding: .55rem 1.2rem;
+      font-family: var(--font);
+      font-size: .9rem;
+      font-weight: bold;
+      cursor: pointer;
+      text-decoration: none;
+      transition: opacity .15s;
+    }
+    button:hover, .btn:hover { opacity: .85; }
+    .btn-danger  { background: var(--danger); color: #fff; }
+    .btn-muted   { background: var(--border); color: var(--text); }
+
+    .alert {
+      border-left: 4px solid var(--border);
+      padding: .6rem 1rem;
+      margin-bottom: 1rem;
+      border-radius: 0 4px 4px 0;
+      font-size: .9rem;
+    }
+    .alert-success { border-color: var(--accent);  background: #0d2a1e; color: var(--accent); }
+    .alert-danger  { border-color: var(--danger);  background: #2a0d0d; color: var(--danger); }
+    .alert-warning { border-color: var(--warn);    background: #2a1e0d; color: var(--warn); }
+    .alert-info    { border-color: var(--accent2); background: #0d1e2a; color: var(--accent2); }
+
+    .tag {
+      display: inline-block;
+      padding: .15rem .5rem;
+      border-radius: 3px;
+      font-size: .75rem;
+      font-weight: bold;
+    }
+    .tag-admin { background: #3a1a00; color: var(--warn); border: 1px solid var(--warn); }
+    .tag-user  { background: #001a3a; color: var(--accent2); border: 1px solid var(--accent2); }
+
+    code, pre {
+      background: #0a0e14;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: .2rem .45rem;
+      font-family: var(--font);
+      font-size: .85rem;
+      color: var(--accent2);
+    }
+    pre { padding: .75rem 1rem; overflow-x: auto; white-space: pre-wrap; word-break: break-all; }
+
+    table { width: 100%; border-collapse: collapse; font-size: .85rem; }
+    th { background: var(--border); color: var(--muted); padding: .5rem .75rem; text-align: left; }
+    td { padding: .5rem .75rem; border-bottom: 1px solid var(--border); }
+    tr:last-child td { border-bottom: none; }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      color: var(--muted);
+      font-size: .75rem;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+  <nav>
+    <a class="brand" href="{{ url_for('index') }}">[SecureShield]</a>
+    <a href="{{ url_for('demo') }}">/demo</a>
+    <a href="{{ url_for('logs') }}">/logs</a>
+    {% if session.get('role') == 'admin' %}
+      <a href="{{ url_for('admin') }}">/admin</a>
+    {% endif %}
+    <span class="spacer"></span>
+    {% if session.get('user_id') %}
+      <span style="color:var(--muted);font-size:.85rem">{{ session.username }}</span>
+      {% if session.role == 'admin' %}<span class="tag tag-admin">admin</span>{% endif %}
+      <a href="{{ url_for('logout') }}">logout</a>
+    {% else %}
+      <a href="{{ url_for('login') }}">login</a>
+      <a href="{{ url_for('signup') }}">signup</a>
+    {% endif %}
+  </nav>
+
+  <main>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for cat, msg in messages %}
+        <div class="alert alert-{{ cat }}">{{ msg }}</div>
+      {% endfor %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer>SecureShield — educational SQL injection defense demo</footer>
+</body>
+</html>
